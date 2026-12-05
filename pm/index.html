@@ -5,9 +5,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>사업 관리 · rhy:se</title>
-<link rel="icon" href="favicon.png?v=4.3.0.6">
-<link rel="manifest" href="manifest.webmanifest?v=4.3.0.6">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4.3.0.6">
+<link rel="icon" href="favicon.png?v=4.4.0.1">
+<link rel="manifest" href="manifest.webmanifest?v=4.4.0.1">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4.4.0.1">
 <meta name="theme-color" content="#10201D">
 <style>/* 시작 가림막: 로그인 확인이 끝날 때까지 업무 화면이 비치지 않게 */
 html{transition:background-color .32s ease}html.wk-lock{background:#10201D}.wk-lock,.wk-lock body{overflow:hidden}   /* 인트로 중엔 오른쪽 스크롤바 자리(흰 줄)도 어둡게 */
@@ -25,10 +25,10 @@ html{transition:background-color .32s ease}html.wk-lock{background:#10201D}.wk-l
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap">
-<link rel="stylesheet" href="assets/4.3.0.6/base.css">
-<link rel="stylesheet" href="assets/4.3.0.6/feat.css">
-<link rel="stylesheet" href="assets/4.3.0.6/mobile.css">
-<link rel="stylesheet" href="assets/4.3.0.6/ui2.css">
+<link rel="stylesheet" href="assets/4.4.0.1/base.css">
+<link rel="stylesheet" href="assets/4.4.0.1/feat.css">
+<link rel="stylesheet" href="assets/4.4.0.1/mobile.css">
+<link rel="stylesheet" href="assets/4.4.0.1/ui2.css">
 
 </head>
 <body>
@@ -135,7 +135,7 @@ html{transition:background-color .32s ease}html.wk-lock{background:#10201D}.wk-l
 <div class="scrim" id="scrim" hidden></div>
 
 <aside class="drawer" id="drawer" hidden aria-labelledby="dTitle" role="dialog">
-  <div class="dhead"><h2 id="dTitle">업무</h2><button class="btn ghost icon" id="dClose" aria-label="닫기">✕</button></div>
+  <div class="dhead"><h2 id="dTitle">업무</h2><span class="sc-slot" data-scw="item"></span><button class="btn ghost icon" id="dClose" aria-label="닫기">✕</button></div>
   <form class="dbody" id="form" novalidate>
     <p class="ro-note" id="roNote" hidden>다른 사람의 업무라 볼 수만 있어요. 업무는 담당자 본인만 고칠 수 있어요.</p>
     <section class="fsec fsec-common" aria-labelledby="secCommon">
@@ -175,7 +175,7 @@ html{transition:background-color .32s ease}html.wk-lock{background:#10201D}.wk-l
               <input id="w-start" type="hidden"><input id="w-due" type="hidden"></div>
           </div>
           <div class="dq" role="group" aria-label="종료일 빠르게 고르기"><button type="button" data-dq="w:today">오늘</button><button type="button" data-dq="w:fri">이번주 금</button><button type="button" data-dq="w:nfri">그다음 주 금</button><span class="d3hint" id="w-d3hint"></span></div>
-          <div class="why" id="w-why" hidden><span class="why-q">일정을 미루는 이유 <em>(선택)</em></span><div class="why-c" id="w-whyc"></div><span class="why-h">이유 목록은 '내 목록 → 미룬 이유'에서 고쳐요</span></div>
+          <div class="why" id="w-why" hidden><span class="why-q">일정을 미루는 이유 <em>(선택)</em><span class="sc-slot" data-scw="why"></span></span><div class="why-c" id="w-whyc"></div><span class="why-h">이유 목록은 '내 목록 → 미룬 이유'에서 고쳐요</span></div>
           <div class="phist" id="w-hist" hidden></div></div>
         <div class="f"><span class="lab" id="w-status-lab">상태</span>
           <div class="seg" role="radiogroup" aria-labelledby="w-status-lab">
@@ -201,14 +201,14 @@ html{transition:background-color .32s ease}html.wk-lock{background:#10201D}.wk-l
               <input id="n-start" type="hidden"><input id="n-due" type="hidden"></div>
           </div>
           <div class="dq" role="group" aria-label="종료일 빠르게 고르기"><button type="button" data-dq="n:today">오늘</button><button type="button" data-dq="n:fri">그 주 금</button><button type="button" data-dq="n:nfri">그다음 주 금</button><span class="d3hint" id="n-d3hint"></span></div>
-          <div class="why" id="n-why" hidden><span class="why-q">일정을 미루는 이유 <em>(선택)</em></span><div class="why-c" id="n-whyc"></div><span class="why-h">이유 목록은 '내 목록 → 미룬 이유'에서 고쳐요</span></div>
+          <div class="why" id="n-why" hidden><span class="why-q">일정을 미루는 이유 <em>(선택)</em><span class="sc-slot" data-scw="why"></span></span><div class="why-c" id="n-whyc"></div><span class="why-h">이유 목록은 '내 목록 → 미룬 이유'에서 고쳐요</span></div>
           <div class="phist" id="n-hist" hidden></div></div>
         <div class="f full"><label for="n-memo">메모</label><textarea id="n-memo" placeholder="다음주에 챙길 것"></textarea></div>
         <p class="hint">미리 정해둔 다음주 할일이에요. 다음주가 되면 이번주 칸으로 자동으로 올라갑니다. 비워두면 이번주 일이 끝나지 않았을 때 그대로 이월돼요.</p>
       </fieldset>
     </section>
     <section class="fsec fsec-share" id="shareSec" hidden aria-labelledby="secShare">
-      <div class="fsec-h"><span class="fnum wfn">🤝</span><b id="secShare">Co-work 요청</b><span class="fsub">선택 · 최대 3명 · 받는 분은 '내 계획에 넣기'만 골라요</span></div>
+      <div class="fsec-h"><span class="fnum wfn">🤝</span><b id="secShare">Co-work 요청</b><span class="sc-slot" data-scw="share"></span><span class="fsub">선택 · 최대 3명 · 받는 분은 '내 계획에 넣기'만 골라요</span></div>
       <div class="shedit" id="shareEdit"></div>
     </section>
     <div id="historyBox" hidden>
@@ -335,7 +335,7 @@ html{transition:background-color .32s ease}html.wk-lock{background:#10201D}.wk-l
 <div class="modal" id="noticeEdit" hidden role="dialog" aria-modal="true" aria-labelledby="neTitle">
   <div class="mtop"><span class="mtag" id="neTitle">공지 관리</span><button class="btn ghost icon" id="neClose" aria-label="닫기">✕</button></div>
   <form id="neForm" novalidate>
-    <div class="f" style="margin-bottom:10px"><label for="ne-scope">공지 종류</label><select id="ne-scope"></select></div>
+    <div class="f" style="margin-bottom:10px"><label for="ne-scope">공지 종류 <span id="neScopeSlot"></span></label><select id="ne-scope"></select></div>
     <div class="nepick"><label for="ne-pick" class="sr">편집할 공지</label><select id="ne-pick"></select></div>
     <div class="f"><label for="ne-title">제목 <i>*</i></label><input id="ne-title" autocomplete="off" placeholder="예: 10월 마감 일정 안내"></div>
     <div class="f" style="margin-top:12px"><label for="ne-body">내용 <i>*</i></label><textarea id="ne-body" rows="10" placeholder="팀원들에게 알릴 내용을 적어주세요.&#10;&#10;1. 제목   → 번호 카드로 보여요&#10;- 항목   → 점 목록으로 보여요&#10;**굵게** → 굵은 글씨, 주소는 자동으로 링크가 돼요"></textarea>
@@ -519,41 +519,42 @@ html{transition:background-color .32s ease}html.wk-lock{background:#10201D}.wk-l
  * ===================================================================== */
 const SUPABASE_URL = "https://bybidmhwfrkpkudoevdg.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_S12i30_ghKLgViL-QtGWKA_HwJ7KJrQ";   // Publishable key 또는 anon public 키. Secret/service_role 키는 절대 넣지 마세요
-const APP_VERSION = "4.3.0.6";
+const APP_VERSION = "4.4.0.1";
 // 화면 제목: {앱} = 앱 이름, {팀} = 지금 보고 있는 팀 이름 (팀 이름은 관리 → 팀에서 바꿔요)
 const APP_TITLE = "Weekly Plan";
 // 로그인 화면에서 아이디 뒤에 자동으로 붙는 회사 메일 주소
 let MAIL_DOMAIN = "conet-sys.co.kr";
 const TITLE_FORMAT = "{앱} - {팀}";
 </script>
-<script>window.WK_BASE="assets/4.3.0.6/"</script>
-<script src="assets/4.3.0.6/core.js"></script>
-<script src="assets/4.3.0.6/feat-mods.js"></script>
-<script src="assets/4.3.0.6/feat-pull.js"></script>
-<script src="assets/4.3.0.6/feat-wait.js"></script>
-<script src="assets/4.3.0.6/feat-account.js"></script>
-<script src="assets/4.3.0.6/feat-peer.js"></script>
-<script src="assets/4.3.0.6/feat-share.js"></script>
-<script src="assets/4.3.0.6/feat-alerts.js"></script>
-<script src="assets/4.3.0.6/feat-export.js"></script>
-<script src="assets/4.3.0.6/feat-board.js"></script>
-<script src="assets/4.3.0.6/feat-mtab.js"></script>
-<script src="assets/4.3.0.6/feat-dual.js"></script>
-<script src="assets/4.3.0.6/feat-proj.js"></script>
-<script src="assets/4.3.0.6/feat-cmt.js"></script>
-<script src="assets/4.3.0.6/feat-find.js"></script>
-<script src="assets/4.3.0.6/feat-org.js"></script>
-<script src="assets/4.3.0.6/feat-quote.js"></script>
-<script src="assets/4.3.0.6/feat-meet.js"></script>
-<script src="assets/4.3.0.6/feat-card.js"></script>
-<script src="assets/4.3.0.6/feat-fair.js"></script>
-<script src="assets/4.3.0.6/feat-its.js"></script>
-<script src="assets/4.3.0.6/feat-exec.js"></script>
-<script src="assets/4.3.0.6/feat-lab.js"></script>
-<script src="assets/4.3.0.6/feat-pmco.js"></script>
-<script src="assets/4.3.0.6/feat-ui2.js"></script>
-<script src="assets/4.3.0.6/feat-hr.js"></script>
-<script src="assets/4.3.0.6/feat-nav.js"></script>
+<script>window.WK_BASE="assets/4.4.0.1/"</script>
+<script src="assets/4.4.0.1/core.js"></script>
+<script src="assets/4.4.0.1/feat-mods.js"></script>
+<script src="assets/4.4.0.1/feat-pull.js"></script>
+<script src="assets/4.4.0.1/feat-wait.js"></script>
+<script src="assets/4.4.0.1/feat-account.js"></script>
+<script src="assets/4.4.0.1/feat-peer.js"></script>
+<script src="assets/4.4.0.1/feat-share.js"></script>
+<script src="assets/4.4.0.1/feat-alerts.js"></script>
+<script src="assets/4.4.0.1/feat-export.js"></script>
+<script src="assets/4.4.0.1/feat-board.js"></script>
+<script src="assets/4.4.0.1/feat-mtab.js"></script>
+<script src="assets/4.4.0.1/feat-dual.js"></script>
+<script src="assets/4.4.0.1/feat-proj.js"></script>
+<script src="assets/4.4.0.1/feat-cmt.js"></script>
+<script src="assets/4.4.0.1/feat-find.js"></script>
+<script src="assets/4.4.0.1/feat-org.js"></script>
+<script src="assets/4.4.0.1/feat-quote.js"></script>
+<script src="assets/4.4.0.1/feat-meet.js"></script>
+<script src="assets/4.4.0.1/feat-card.js"></script>
+<script src="assets/4.4.0.1/feat-fair.js"></script>
+<script src="assets/4.4.0.1/feat-its.js"></script>
+<script src="assets/4.4.0.1/feat-exec.js"></script>
+<script src="assets/4.4.0.1/feat-lab.js"></script>
+<script src="assets/4.4.0.1/feat-pmco.js"></script>
+<script src="assets/4.4.0.1/feat-ui2.js"></script>
+<script src="assets/4.4.0.1/feat-hr.js"></script>
+<script src="assets/4.4.0.1/feat-nav.js"></script>
+<script src="assets/4.4.0.1/feat-scope.js"></script>
 
 </body>
 </html>
