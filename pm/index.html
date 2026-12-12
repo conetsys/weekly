@@ -4,10 +4,10 @@
 <base href="../">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>사업 관리 · rhy:se</title>
-<link rel="icon" href="favicon.png?v=4.6.0.1">
-<link rel="manifest" href="manifest.webmanifest?v=4.6.0.1">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4.6.0.1">
+<title>사업관리 · rhy:se</title>
+<link rel="icon" href="favicon.png?v=4.6.1.1">
+<link rel="manifest" href="manifest.webmanifest?v=4.6.1.1">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4.6.1.1">
 <meta name="theme-color" content="#10201D">
 <style>/* 시작 가림막: 로그인 확인이 끝날 때까지 업무 화면이 비치지 않게 */
 html{transition:background-color .32s ease}html.wk-lock{background:#10201D}.wk-lock,.wk-lock body{overflow:hidden}   /* 인트로 중엔 오른쪽 스크롤바 자리(흰 줄)도 어둡게 */
@@ -25,10 +25,10 @@ html{transition:background-color .32s ease}html.wk-lock{background:#10201D}.wk-l
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap">
-<link rel="stylesheet" href="assets/4.6.0.1/base.css">
-<link rel="stylesheet" href="assets/4.6.0.1/feat.css">
-<link rel="stylesheet" href="assets/4.6.0.1/mobile.css">
-<link rel="stylesheet" href="assets/4.6.0.1/ui2.css">
+<link rel="stylesheet" href="assets/4.6.1.1/base.css">
+<link rel="stylesheet" href="assets/4.6.1.1/feat.css">
+<link rel="stylesheet" href="assets/4.6.1.1/mobile.css">
+<link rel="stylesheet" href="assets/4.6.1.1/ui2.css">
 
 </head>
 <body>
@@ -36,7 +36,7 @@ html{transition:background-color .32s ease}html.wk-lock{background:#10201D}.wk-l
 <script>setTimeout(function(){var b=document.getElementById("wkBoot");if(b)b.remove();document.documentElement.classList.remove("wk-lock")},12000)</script>
 <header class="top">
   <div class="wrap">
-    <div class="brand"><svg class="bmark" viewBox="0 0 512 512" role="img" aria-label="Rhy:se"><rect width="512" height="512" rx="112" fill="#10201D"></rect><rect x="76" y="76" width="360" height="360" rx="86" fill="none" stroke="#F4F7F6" stroke-width="30"></rect><g transform="translate(134,168) scale(1.6267)"><circle cx="12" cy="62" r="16" fill="#F4F7F6"></circle><path d="M12 62 H48 L60 22 L76 86 L90 46 L98 62 H138" fill="none" stroke="#F4F7F6" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="138" cy="62" r="16" fill="#F4F7F6"></circle></g></svg><h1 id="brandTitle">Weekly Plan</h1><span class="bver" id="bVer"></span><select class="sel" id="teamSwitch" hidden aria-label="볼 팀 고르기"></select><span class="vbadge" id="viewBadge" hidden></span></div>
+    <div class="brand"><svg class="bmark" viewBox="0 0 512 512" role="img" aria-label="Rhy:se"><rect width="512" height="512" rx="112" fill="#10201D"></rect><rect x="76" y="76" width="360" height="360" rx="86" fill="none" stroke="#F4F7F6" stroke-width="30"></rect><g transform="translate(134,168) scale(1.6267)"><circle cx="12" cy="62" r="16" fill="#F4F7F6"></circle><path d="M12 62 H48 L60 22 L76 86 L90 46 L98 62 H138" fill="none" stroke="#F4F7F6" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="138" cy="62" r="16" fill="#F4F7F6"></circle></g></svg><h1 id="brandTitle">rhy:se 주간 업무</h1><span class="bver" id="bVer"></span><select class="sel" id="teamSwitch" hidden aria-label="볼 팀 고르기"></select><span class="vbadge" id="viewBadge" hidden></span></div>
     <div class="tabs" role="tablist" aria-label="화면">
       <button class="tab" role="tab" id="tab-write" aria-selected="true">작성</button>
       <button class="tab" role="tab" id="tab-review" aria-selected="false">점검</button>
@@ -141,7 +141,7 @@ html{transition:background-color .32s ease}html.wk-lock{background:#10201D}.wk-l
     <section class="fsec fsec-common" aria-labelledby="secCommon">
       <div class="fsec-h"><span class="fnum">1</span><b id="secCommon">공통 정보</b><span class="fsub">어떤 일인지</span><button type="button" class="fpull" id="pullBtn" hidden aria-expanded="false" aria-controls="pullBox">↺ 지난 업무에서 가져오기</button><button type="button" class="fpull" id="cloneBtn" hidden title="고객사·대상사업·품목을 가져와 새 업무를 써요">↺ 이 정보로 새 업무</button></div>
       <div class="pullbox" id="pullBox" hidden>
-        <div class="pullhd"><input id="pullQ" type="search" autocomplete="off" placeholder="고객사 · 대상사업 · 품목 · 지난 할일로 찾기" aria-label="지난 업무 찾기"><span class="pullinfo"><span id="pullCnt"></span><span class="hint" style="margin:0">내 업무만 · 고객사 · 대상사업 · 품목이 채워져요</span></span></div>
+        <div class="pullhd"><input id="pullQ" type="search" autocomplete="off" placeholder="고객사 · 대상사업 · 품목 · 지난 할 일로 찾기" aria-label="지난 업무 찾기"><span class="pullinfo"><span id="pullCnt"></span><span class="hint" style="margin:0">내 업무만 · 고객사 · 대상사업 · 품목이 채워져요</span></span></div>
         <div class="pulllist" id="pullList" role="listbox" aria-label="지난 업무"></div>
       </div>
       <fieldset>
@@ -164,10 +164,10 @@ html{transition:background-color .32s ease}html.wk-lock{background:#10201D}.wk-l
       <div class="wedit" id="waitList"></div>
     </section>
     <section class="fsec fsec-cur" aria-labelledby="wLegend">
-      <div class="fsec-h"><span class="fnum">2</span><b id="wLegend">이번주 할일</b><span class="wkdate mono" id="wDates"></span><button type="button" class="btn ghost wkclr" id="wClr" data-wkclr="w" hidden title="이 주 할일만 지웁니다 (다른 주는 그대로)">이 주 비우기</button></div>
-      <p class="clrnote" id="wClrNote" hidden>이 주 할일을 비웠어요. <b>저장</b>하면 이 주만 지워지고 다른 주는 그대로 남아요. <button type="button" class="btn ghost sm" data-wkundo="w">되돌리기</button></p>
+      <div class="fsec-h"><span class="fnum">2</span><b id="wLegend">이번주 할 일</b><span class="wkdate mono" id="wDates"></span><button type="button" class="btn ghost wkclr" id="wClr" data-wkclr="w" hidden title="이 주 할 일만 지웁니다 (다른 주는 그대로)">이 주 비우기</button></div>
+      <p class="clrnote" id="wClrNote" hidden>이 주 할 일을 비웠어요. <b>저장</b>하면 이 주만 지워지고 다른 주는 그대로 남아요. <button type="button" class="btn ghost sm" data-wkundo="w">되돌리기</button></p>
       <fieldset id="wFs">
-        <div class="f full"><label for="w-task">할일</label><input id="w-task" autocomplete="off" placeholder="예: 고객 수검 입회"></div>
+        <div class="f full"><label for="w-task">할 일</label><input id="w-task" autocomplete="off" placeholder="예: 고객 수검 입회"></div>
         <div class="f full dates3" data-d3="w"><span class="lab">일정</span>
           <div class="d3row">
             <div class="d3 d3rng"><span>시작일 → 종료일 <i>*</i></span>
@@ -190,10 +190,10 @@ html{transition:background-color .32s ease}html.wk-lock{background:#10201D}.wk-l
     </section>
     <section class="fsec fsec-nxt" aria-labelledby="nLegend">
       <div class="fsec-h"><span class="fnum">3</span><b id="nLegend">다음주 계획</b><span class="wkdate mono" id="nDates"></span><button type="button" class="btn ghost wkclr" id="nClr" data-wkclr="n" hidden title="이 주 계획만 지웁니다 (이번주는 그대로)">이 주 비우기</button><button type="button" class="btn carrybtn" id="carryNext">↓ 이번주 내용 가져오기</button></div>
-      <p class="clrnote" id="nClrNote" hidden>다음주 계획을 비웠어요. <b>저장</b>하면 다음주만 지워지고 이번주 할일은 그대로 남아요. <button type="button" class="btn ghost sm" data-wkundo="n">되돌리기</button></p>
+      <p class="clrnote" id="nClrNote" hidden>다음주 계획을 비웠어요. <b>저장</b>하면 다음주만 지워지고 이번주 할 일은 그대로 남아요. <button type="button" class="btn ghost sm" data-wkundo="n">되돌리기</button></p>
       <fieldset id="nFs">
         <p class="hint" id="carryNextMsg" hidden></p>
-        <div class="f full"><label for="n-task">할일</label><input id="n-task" autocomplete="off" placeholder="예: 성적서 제출"></div>
+        <div class="f full"><label for="n-task">할 일</label><input id="n-task" autocomplete="off" placeholder="예: 성적서 제출"></div>
         <div class="f full dates3" data-d3="n"><span class="lab">일정</span>
           <div class="d3row">
             <div class="d3 d3rng"><span>시작일 → 종료일 <i>*</i></span>
@@ -204,7 +204,7 @@ html{transition:background-color .32s ease}html.wk-lock{background:#10201D}.wk-l
           <div class="why" id="n-why" hidden><span class="why-q">일정을 미루는 이유 <em>(선택)</em><span class="sc-slot" data-scw="why"></span></span><div class="why-c" id="n-whyc"></div><span class="why-h">이유 목록은 '내 목록 → 미룬 이유'에서 고쳐요</span></div>
           <div class="phist" id="n-hist" hidden></div></div>
         <div class="f full"><label for="n-memo">메모</label><textarea id="n-memo" placeholder="다음주에 챙길 것"></textarea></div>
-        <p class="hint">미리 정해둔 다음주 할일이에요. 다음주가 되면 이번주 칸으로 자동으로 올라갑니다. 비워두면 이번주 일이 끝나지 않았을 때 그대로 이월돼요.</p>
+        <p class="hint">미리 정해둔 다음주 할 일이에요. 다음주가 되면 이번주 칸으로 자동으로 올라갑니다. 비워두면 이번주 일이 끝나지 않았을 때 그대로 이월돼요.</p>
       </fieldset>
     </section>
     <section class="fsec fsec-share" id="shareSec" hidden aria-labelledby="secShare">
@@ -290,7 +290,7 @@ html{transition:background-color .32s ease}html.wk-lock{background:#10201D}.wk-l
   <div id="orgBody"></div>
 </div>
 <div class="modal fbmodal" id="boardModal" hidden role="dialog" aria-modal="true" aria-labelledby="fbTitle">
-  <div class="mtop"><span class="mtag">💬 의견 보내기</span><span class="spacer"></span><button class="btn ghost icon" id="fbClose" type="button" aria-label="닫기">✕</button></div>
+  <div class="mtop"><span class="mtag">💡 의견 보내기</span><span class="spacer"></span><button class="btn ghost icon" id="fbClose" type="button" aria-label="닫기">✕</button></div>
   <h2 id="fbTitle">불편한 점 · 바라는 점을 들려주세요</h2>
   <p class="hint" style="margin:0 0 8px">모두가 보는 게시판이에요. 같은 생각이면 👍 공감을 눌러 주세요. 공감이 많은 의견부터 먼저 살펴봐요.</p>
   <div class="fbform"><div class="seg" id="fbKinds" role="group" aria-label="종류"><button type="button" data-fbk="불편해요">😣 불편해요</button><button type="button" data-fbk="제안">💡 제안</button><button type="button" data-fbk="질문">❓ 질문</button></div>
@@ -363,7 +363,7 @@ html{transition:background-color .32s ease}html.wk-lock{background:#10201D}.wk-l
   <button type="button" role="menuitem" id="miExSeen" hidden>👁 공유받은 업무</button>
   <button type="button" role="menuitem" id="miMods">🧩 기능 더하기</button>
   <button type="button" role="menuitem" id="miLab" hidden>🧪 실험실<span class="mdot" id="miLabDot" hidden>새 기능</span></button>
-  <button type="button" role="menuitem" id="miBoard" hidden>💬 의견 보내기</button>
+  <button type="button" role="menuitem" id="miBoard" hidden>💡 의견 보내기</button>
   <button type="button" role="menuitem" id="miExport" hidden>💾 내 일정 내려받기</button>
   <button type="button" role="menuitem" id="miInstall" class="lite-only">📲 앱 설치</button>
   <button type="button" role="menuitem" id="miPin">비밀번호 바꾸기</button>
@@ -395,13 +395,13 @@ html{transition:background-color .32s ease}html.wk-lock{background:#10201D}.wk-l
         <div class="afirst">처음이세요? 비밀번호 <b>0426</b><button type="button" class="aq" id="liTipBtn" aria-expanded="false" aria-controls="liTip" aria-label="처음 로그인 안내">?</button><button type="button" class="aguide" id="liGuide">📖 사용법</button></div>
         <div class="aforgot"><button type="button" class="alink" id="liForgot" aria-expanded="false" aria-controls="liForgotBox">비밀번호를 잊었어요</button></div>
         <div class="aforgotbox" id="liForgotBox" hidden>
-          <p>아이디(회사 메일)를 넣고 요청하면 관리자에게 알림이 가요. 관리자가 <b>0426</b>으로 초기화하면 연락을 받으세요.</p>
+          <p>아이디(회사 메일)를 넣고 요청하면 운영 관리자에게 알림이 가요. 운영 관리자가 <b>0426</b>으로 초기화하면 연락을 받으세요.</p>
           <div class="arow"><input id="lf-id" autocomplete="username" placeholder="아이디" aria-label="아이디"><span class="adom" id="lfDom"></span></div>
           <button type="button" class="btn" id="lfSend">초기화 요청</button><span class="hint" id="lfMsg" style="margin:0 0 0 8px"></span>
         </div>
-        <p class="atip" id="liTip" hidden>처음엔 0426 네 자리만 넣고 로그인하세요. 이어서 나만 아는 숫자 6자리로 바꾸는 화면이 나와요. 비밀번호를 잊었으면 아래 <b>비밀번호를 잊었어요</b>를 눌러 관리자에게 초기화를 요청하세요.</p>
+        <p class="atip" id="liTip" hidden>처음엔 0426 네 자리만 넣고 로그인하세요. 이어서 나만 아는 숫자 6자리로 바꾸는 화면이 나와요. 비밀번호를 잊었으면 아래 <b>비밀번호를 잊었어요</b>를 눌러 운영 관리자에게 초기화를 요청하세요.</p>
         <button type="button" class="ainstall" id="liInstall">📲 휴대폰·PC에 앱으로 설치하기</button>
-        <button type="button" class="anew" id="liSetup" hidden><span>새로운 관리자일 경우 눌러주세요</span><b>처음 설정 →</b></button>
+        <button type="button" class="anew" id="liSetup" hidden><span>새로운 운영 관리자일 경우 눌러주세요</span><b>처음 설정 →</b></button>
       </form>
       <form id="setupForm" class="aform" novalidate hidden>
         <button type="button" class="aback" id="suBack">← 로그인으로</button>
@@ -411,11 +411,11 @@ html{transition:background-color .32s ease}html.wk-lock{background:#10201D}.wk-l
         <div><label class="albl" for="su-dom">회사 메일 주소 뒷부분</label><div class="amail"><span class="adom apre">@</span><input id="su-dom" autocapitalize="off" spellcheck="false" placeholder="company.com"></div></div>
         <div><label class="albl" for="su-team">첫 팀 이름</label><input class="ainp" id="su-team" placeholder="예: 고객품질팀"></div>
         <p class="hint" id="suAdminNote" style="margin:2px 0 0">관리 계정은 <b>admin<span id="suAdminDom">@회사메일</span></b> 으로 만들어집니다. 처음 비밀번호는 0426입니다.</p>
-        <div hidden><label class="albl" for="su-name">관리자 이름</label><input class="ainp" id="su-name" autocomplete="name" placeholder="예: 홍길동"></div>
-        <div hidden><label class="albl" for="su-id">관리자 메일</label><div class="amail"><input id="su-id" autocapitalize="off" spellcheck="false" placeholder="아이디"><span class="adom" id="suDom"></span></div></div>
+        <div hidden><label class="albl" for="su-name">운영 관리자 이름</label><input class="ainp" id="su-name" autocomplete="name" placeholder="예: 홍길동"></div>
+        <div hidden><label class="albl" for="su-id">운영 관리자 메일</label><div class="amail"><input id="su-id" autocapitalize="off" spellcheck="false" placeholder="아이디"><span class="adom" id="suDom"></span></div></div>
         <p class="err" id="suErr" hidden role="alert"></p>
         <button class="ago" type="submit" id="suBtn">설정 마치기</button>
-        <p class="atip" style="margin:0">설정을 마치면 이 관리자 메일과 처음 비밀번호 <b>0426</b>으로 로그인해요. 다른 사람과 팀은 로그인한 뒤 '⚙ 관리'에서 등록해요.</p>
+        <p class="atip" style="margin:0">설정을 마치면 이 운영 관리자 메일과 처음 비밀번호 <b>0426</b>으로 로그인해요. 다른 사람과 팀은 로그인한 뒤 '⚙ 관리'에서 등록해요.</p>
       </form>
       <form id="pinForm" class="aform" novalidate hidden>
         <h2 id="pinTitle">새 비밀번호 정하기</h2>
@@ -519,44 +519,44 @@ html{transition:background-color .32s ease}html.wk-lock{background:#10201D}.wk-l
  * ===================================================================== */
 const SUPABASE_URL = "https://bybidmhwfrkpkudoevdg.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_S12i30_ghKLgViL-QtGWKA_HwJ7KJrQ";   // Publishable key 또는 anon public 키. Secret/service_role 키는 절대 넣지 마세요
-const APP_VERSION = "4.6.0.1";
+const APP_VERSION = "4.6.1.1";
 // 화면 제목: {앱} = 앱 이름, {팀} = 지금 보고 있는 팀 이름 (팀 이름은 관리 → 팀에서 바꿔요)
-const APP_TITLE = "Weekly Plan";
+const APP_TITLE = "rhy:se 주간 업무";
 // 로그인 화면에서 아이디 뒤에 자동으로 붙는 회사 메일 주소
 let MAIL_DOMAIN = "conet-sys.co.kr";
 const TITLE_FORMAT = "{앱} - {팀}";
 </script>
-<script>window.WK_BASE="assets/4.6.0.1/"</script>
-<script src="assets/4.6.0.1/core.js"></script>
-<script src="assets/4.6.0.1/feat-mods.js"></script>
-<script src="assets/4.6.0.1/feat-pull.js"></script>
-<script src="assets/4.6.0.1/feat-wait.js"></script>
-<script src="assets/4.6.0.1/feat-account.js"></script>
-<script src="assets/4.6.0.1/feat-peer.js"></script>
-<script src="assets/4.6.0.1/feat-share.js"></script>
-<script src="assets/4.6.0.1/feat-alerts.js"></script>
-<script src="assets/4.6.0.1/feat-export.js"></script>
-<script src="assets/4.6.0.1/feat-board.js"></script>
-<script src="assets/4.6.0.1/feat-mtab.js"></script>
-<script src="assets/4.6.0.1/feat-dual.js"></script>
-<script src="assets/4.6.0.1/feat-proj.js"></script>
-<script src="assets/4.6.0.1/feat-cmt.js"></script>
-<script src="assets/4.6.0.1/feat-find.js"></script>
-<script src="assets/4.6.0.1/feat-org.js"></script>
-<script src="assets/4.6.0.1/feat-quote.js"></script>
-<script src="assets/4.6.0.1/feat-meet.js"></script>
-<script src="assets/4.6.0.1/feat-card.js"></script>
-<script src="assets/4.6.0.1/feat-fair.js"></script>
-<script src="assets/4.6.0.1/feat-its.js"></script>
-<script src="assets/4.6.0.1/feat-exec.js"></script>
-<script src="assets/4.6.0.1/feat-lab.js"></script>
-<script src="assets/4.6.0.1/feat-pmco.js"></script>
-<script src="assets/4.6.0.1/feat-ui2.js"></script>
-<script src="assets/4.6.0.1/feat-hr.js"></script>
-<script src="assets/4.6.0.1/feat-nav.js"></script>
-<script src="assets/4.6.0.1/feat-scope.js"></script>
-<script src="assets/4.6.0.1/feat-files.js"></script>
-<script src="assets/4.6.0.1/feat-ws.js"></script>
+<script>window.WK_BASE="assets/4.6.1.1/"</script>
+<script src="assets/4.6.1.1/core.js"></script>
+<script src="assets/4.6.1.1/feat-mods.js"></script>
+<script src="assets/4.6.1.1/feat-pull.js"></script>
+<script src="assets/4.6.1.1/feat-wait.js"></script>
+<script src="assets/4.6.1.1/feat-account.js"></script>
+<script src="assets/4.6.1.1/feat-peer.js"></script>
+<script src="assets/4.6.1.1/feat-share.js"></script>
+<script src="assets/4.6.1.1/feat-alerts.js"></script>
+<script src="assets/4.6.1.1/feat-export.js"></script>
+<script src="assets/4.6.1.1/feat-board.js"></script>
+<script src="assets/4.6.1.1/feat-mtab.js"></script>
+<script src="assets/4.6.1.1/feat-dual.js"></script>
+<script src="assets/4.6.1.1/feat-proj.js"></script>
+<script src="assets/4.6.1.1/feat-cmt.js"></script>
+<script src="assets/4.6.1.1/feat-find.js"></script>
+<script src="assets/4.6.1.1/feat-org.js"></script>
+<script src="assets/4.6.1.1/feat-quote.js"></script>
+<script src="assets/4.6.1.1/feat-meet.js"></script>
+<script src="assets/4.6.1.1/feat-card.js"></script>
+<script src="assets/4.6.1.1/feat-fair.js"></script>
+<script src="assets/4.6.1.1/feat-its.js"></script>
+<script src="assets/4.6.1.1/feat-exec.js"></script>
+<script src="assets/4.6.1.1/feat-lab.js"></script>
+<script src="assets/4.6.1.1/feat-pmco.js"></script>
+<script src="assets/4.6.1.1/feat-ui2.js"></script>
+<script src="assets/4.6.1.1/feat-hr.js"></script>
+<script src="assets/4.6.1.1/feat-nav.js"></script>
+<script src="assets/4.6.1.1/feat-scope.js"></script>
+<script src="assets/4.6.1.1/feat-files.js"></script>
+<script src="assets/4.6.1.1/feat-ws.js"></script>
 
 </body>
 </html>
