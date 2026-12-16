@@ -1,0 +1,43 @@
+/* 📁 회사 자료실 (files.js, v4.5.0) — 열 때만 불러옴. 머리줄은 회의록(.mp-top/.mp-bar)과 같은 모양 */
+#filesPage{position:fixed;inset:0;z-index:19;background:var(--bg);overflow:auto;-webkit-overflow-scrolling:touch}
+html.files-on{overflow:hidden}html.files-on .mtab{display:none!important}
+#filesPage .mp-top{position:sticky;top:0;z-index:3;background:var(--surface);border-bottom:1px solid var(--line)}
+#filesPage .mp-bar{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 16px;flex-wrap:wrap}
+#filesPage .mp-bar h2{margin:0;font-size:18px}
+#filesPage .mp-empty{padding:40px 10px;text-align:center;color:var(--muted)}
+#filesPage .mp-q{flex:1;max-width:360px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);font:inherit}
+.fl-sp{flex:1}.fl-use{font-size:12.5px;color:var(--muted)}
+.fl-wrap{max-width:1000px;margin:0 auto;padding:16px 16px 60px}
+.fl-lead{margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.6}
+.fl-flash{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--accent,#0f6e56) 10%,transparent);border:1px solid color-mix(in srgb,var(--accent,#0f6e56) 30%,transparent);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fl-tools{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.fl-row{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+.fl-row.hl{border-color:var(--accent,#0f6e56);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent,#0f6e56) 15%,transparent)}
+.fl-ic{font-size:30px;line-height:1;flex:none;width:36px;text-align:center}
+.fl-main{flex:1;min-width:0}.fl-t{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.fl-t b{font-size:15.5px}
+.fl-v{font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,var(--accent,#0f6e56) 12%,transparent);color:var(--accent,#0f6e56)}
+.fl-note{margin:4px 0 0;font-size:13.5px;color:var(--fg);white-space:pre-wrap;overflow-wrap:anywhere}
+.fl-meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-top:8px;font-size:12.5px;color:var(--muted)}
+.fl-meta .sc{margin-left:0}.fl-who{font-size:12px;color:var(--muted);margin-left:-4px}
+.fl-fn{max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fl-old{margin-top:8px;font-size:12.5px}.fl-old summary{cursor:pointer;color:var(--muted)}
+.fl-orow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0 0 14px;color:var(--muted)}
+.fl-act{display:flex;flex-direction:column;align-items:stretch;gap:6px;flex:none;min-width:120px}.fl-no{font-size:12px;text-align:center}
+.fl-form{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;max-width:680px}
+.fl-form h3{margin:0 0 12px;font-size:16px}
+.fl-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:120px;border:2px dashed var(--line-strong,var(--line));border-radius:12px;padding:16px;text-align:center;cursor:pointer;margin-bottom:14px}
+.fl-drop.on,.fl-drop:hover{border-color:var(--accent,#0f6e56);background:color-mix(in srgb,var(--accent,#0f6e56) 6%,transparent)}.fl-drop.has{border-style:solid}
+.fl-f{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}.fl-f>span{font-size:13px;font-weight:600}.fl-f em{font-weight:400;color:var(--muted);font-style:normal}
+.fl-f input,.fl-f textarea{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);font:inherit}
+.fl-scope{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.fl-sc{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer}
+.fl-sc input{position:absolute;opacity:0;pointer-events:none}.fl-sc b{font-size:13px}.fl-sc small{font-size:11.5px;color:var(--muted)}
+.fl-sc.on{border-color:var(--accent,#0f6e56);background:color-mix(in srgb,var(--accent,#0f6e56) 8%,transparent)}
+.fl-sc:has(input:focus-visible){outline:2px solid var(--accent,#0f6e56);outline-offset:1px}
+.fl-teams,.fl-people{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.fl-err{color:var(--danger,#c0392b);margin:4px 0 8px;font-size:13px}
+.fl-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+@media (max-width:720px){.fl-row{flex-wrap:wrap}.fl-act{flex-direction:row;flex-wrap:wrap;width:100%}.fl-act .btn{flex:1}.fl-scope{grid-template-columns:1fr 1fr}.fl-fn{max-width:180px}}
+.fl-more{display:flex;justify-content:center;gap:2px;flex-wrap:wrap}
+.fl-lk{border:0;background:none;padding:3px 7px;border-radius:6px;font:inherit;font-size:12.5px;color:var(--muted);cursor:pointer}
+.fl-lk:hover,.fl-lk:focus-visible{background:color-mix(in srgb,var(--line) 40%,transparent);color:var(--fg)}.fl-lk.del{color:var(--danger,#c0392b)}
