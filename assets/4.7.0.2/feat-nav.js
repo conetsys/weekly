@@ -1,0 +1,61 @@
+/* ← 뒤로가기 (v4.3.0.5, 12/1 사용자 요청: "회의록도 그렇고 다른 모듈에서도 다 뒤로가기 하면 라이즈로 넘어가")
+   회의록 · ITS · 명함 · 관리 · 📐 사업관리(/pm/) 안에서 화면이 바뀔 때마다 브라우저 기록에 한 칸씩 남김.
+   - 뒤로가기 = 바로 앞 화면 (예: 회의록 한 건 → 회의록 목록 → rhy:se). 앞으로가기도 됨. 주소는 그대로(상태만 남김)
+   - 화면 안의 ✕ · 닫기로 나가면 기록을 한 칸 되돌림(다음 뒤로가기에 닫은 화면이 다시 열리지 않게)
+   - 쓰는 중(회의록 · ITS · 명함 고치기)에는 뒤로가기를 막고 안내만
+   - 📖 사용법(#guide) · 📊 보고서(#report)는 원래대로 각자 주소로 함
+   - 이 파일이 고장 나도 앱은 그대로 (뒤로가기만 예전처럼) */
+const NAV={cur:"",idx:0,stack:[""],busy:false,skip:false,init:false};
+const NAV_MODS=[
+  {k:"pm",on:()=>typeof PJ!=="undefined"&&PJ.open&&typeof pjRender==="function",
+   snap:()=>({v:PJ.view,p:PJ.view==="proj"?PJ.pid||null:null}),key:s=>"pm:"+s.v+"|"+(s.p||""),edit:()=>false,
+   go(s){if(s.v==="proj"&&!(typeof pjProj==="function"&&pjProj(s.p)))return;PJ.view=s.v==="new"?"list":s.v;PJ.pid=s.p||PJ.pid;PJ.info=false;PJ.pick=null;PJ.nmode=null;pjRender();window.scrollTo(0,0)},
+   close(){}},
+  {k:"meet",on:()=>typeof MP!=="undefined"&&MP.open,snap:()=>({v:MP.view||null}),key:s=>"meet:"+(s.v||""),edit:()=>!!MP.edit,
+   async go(s){if(typeof openMeetPage!=="function")await wkPart("meet");if(!MP.open){await openMeetPage(s.v||null);return}
+     MP.view=s.v||null;MP.edit=null;mpRender();const p=$("meetPage");if(p)p.scrollTop=0},
+   close(){if(typeof closeMeetPage==="function")closeMeetPage()}},
+  {k:"its",on:()=>typeof IP!=="undefined"&&IP.open,snap:()=>({t:IP.topic==null?"":IP.topic,v:IP.view||null}),key:s=>"its:"+s.t+"|"+(s.v||""),
+   edit:()=>!!(IP.edit||IP.draft||IP.erow||IP.ans),
+   async go(s){if(typeof openItsPage!=="function")await wkPart("its");if(!IP.open)await openItsPage();
+     IP.topic=s.t;IP.view=s.v||null;IP.focus=null;ipRender();const p=$("itsPage");if(p)p.scrollTop=0},
+   close(){if(typeof closeItsPage==="function")closeItsPage()}},
+  {k:"card",on:()=>!!$("cardPage")&&!$("cardPage").hidden&&typeof CD!=="undefined",
+   snap:()=>({s:CD.scr==="detail"||CD.scr==="confirm"?"detail":CD.scr==="capture"?"capture":"list",c:CD.scr==="detail"||CD.scr==="confirm"?CD.cur:null}),
+   key:s=>"card:"+s.s+"|"+(s.c||""),edit:()=>!!CD.edit,
+   async go(s){if(typeof openCardPage!=="function")await wkPart("card");if($("cardPage")&&$("cardPage").hidden||!$("cardPage"))openCardPage();
+     if(typeof cdCamStop==="function"&&s.s!=="capture")cdCamStop();
+     if(s.s==="detail"&&s.c&&typeof cdById==="function"&&cdById(s.c)){CD.cur=s.c;CD.scr="detail"}else CD.scr="list";
+     CD.edit=null;cdRender()},
+   close(){if(typeof cdClose==="function")cdClose()}},
+  {k:"admin",on:()=>!!$("adminPanel")&&!$("adminPanel").hidden,snap:()=>({}),key:()=>"admin",edit:()=>false,
+   async go(){if(typeof openAdmin!=="function")await wkPart("admin");if($("adminPanel").hidden)await openAdmin()},
+   close(){const b=$("adClose");if(b&&b.onclick)b.onclick()}}];
+const navOn=m=>{try{return!!m.on()}catch(_){return false}};
+function navSnap(){const o={};NAV_MODS.forEach(m=>{if(navOn(m))o[m.k]=m.snap()});return o}
+function navKey(o){o=o||navSnap();return NAV_MODS.filter(m=>o[m.k]).map(m=>m.key(o[m.k])).join(" ")}
+const navAside=()=>/^#(guide|report)$/.test(location.hash);
+const navState=(k,o,i)=>Object.assign({},history.state&&typeof history.state==="object"?history.state:{},{wkNav:o,navKey:k,navIdx:i});
+function navSync(){if(NAV.busy||navAside()||typeof st==="undefined"||!st.me)return;let o,k;try{o=navSnap();k=navKey(o)}catch(_){return}
+  if(k===NAV.cur)return;
+  try{
+    if(!NAV.init){history.replaceState(navState(k,o,NAV.idx),"");NAV.stack[NAV.idx]=k;NAV.cur=k;return}   // 손대기 전에 저절로 열린 화면(/pm/ 첫 화면 등)은 지금 칸으로
+    if(NAV.idx>0&&NAV.stack[NAV.idx-1]===k){NAV.skip=true;NAV.idx--;NAV.cur=k;history.back();return}         // ✕ 로 닫음 → 한 칸 되돌림
+    history.pushState(navState(k,o,NAV.idx+1),"")}catch(_){return}
+  NAV.stack=NAV.stack.slice(0,NAV.idx+1);NAV.stack.push(k);NAV.idx++;NAV.cur=k}
+async function navGo(o,i){NAV.busy=true;
+  try{for(const m of NAV_MODS){const want=o[m.k],on=navOn(m);
+    try{if(want){if(!on||m.key(m.snap())!==m.key(want))await m.go(want)}else if(on)m.close()}catch(x){console.warn("nav",m.k,x)}}}
+  finally{NAV.busy=false;NAV.idx=i;try{NAV.cur=navKey()}catch(_){NAV.cur=""}NAV.stack[i]=NAV.cur}}
+window.addEventListener("popstate",e=>{if(navAside())return;if(NAV.skip){NAV.skip=false;return}
+  const S=e.state&&typeof e.state==="object"?e.state:{},k=S.navKey||"",o=S.wkNav||{},i=S.navIdx||0;
+  if(k===NAV.cur){NAV.idx=i;return}
+  const ed=NAV_MODS.find(m=>navOn(m)&&(()=>{try{return m.edit()}catch(_){return false}})());
+  if(ed){try{history.pushState(navState(NAV.cur,navSnap(),i+1),"")}catch(_){}NAV.idx=i+1;NAV.stack=NAV.stack.slice(0,i+1);NAV.stack[i]=k;NAV.stack.push(NAV.cur);
+    if(typeof toast==="function")toast("쓰는 중이에요. 저장하거나 취소한 뒤 뒤로 가 주세요.");return}
+  navGo(o,i)});
+{const S=history.state;if(S&&typeof S==="object"&&S.navIdx){NAV.idx=S.navIdx;NAV.stack=new Array(S.navIdx+1).fill(null);NAV.stack[S.navIdx]="";try{history.replaceState(navState("",{},S.navIdx),"")}catch(_){}}}   // 새로 고침: 지금 칸부터
+["pointerdown","keydown"].forEach(t=>document.addEventListener(t,()=>{NAV.init=true},true));
+document.addEventListener("click",()=>setTimeout(navSync,80),true);
+setInterval(navSync,300);
+wkFeat("nav",{navSync});
