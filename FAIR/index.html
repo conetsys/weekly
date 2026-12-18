@@ -136,6 +136,9 @@ input.miss,select.miss{border-color:var(--red)!important;box-shadow:0 0 0 3px li
 @media(max-width:600px){.form{grid-template-columns:minmax(0,1fr)}.hide-s{display:none}h1 small{display:none}}
 .dt{display:flex;gap:4px}.dt input{flex:1;min-width:0}.today{border:1px solid var(--line,#ccd);background:transparent;border-radius:6px;padding:0 8px;font:inherit;font-size:12px;cursor:pointer;color:inherit}
 em.opt{font-style:normal;font-size:10.5px;opacity:.6;margin-left:4px}
+.shp{display:inline-flex;gap:1px;padding:2px;border-radius:10px;background:var(--panel)}
+.vbar .shp button{min-height:30px;padding:0 6px}
+.shp svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2}
 </style>
 </head>
 <body>
@@ -177,10 +180,11 @@ em.opt{font-style:normal;font-size:10.5px;opacity:.6;margin-left:4px}
     <button id="rL" title="왼쪽으로 90°" aria-label="왼쪽으로 회전"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6"/><path d="M4.5 10A8 8 0 1 1 6 17"/></svg></button><button id="rR" title="오른쪽으로 90°" aria-label="오른쪽으로 회전"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v6h-6"/><path d="M19.5 10A8 8 0 1 0 18 17"/></svg></button>
     <span class="sep"></span>
     <label class="mini">크기<input type="range" id="rSize" min="0.4" max="2.4" step="0.1" value="1"></label>
+    <span class="shp" id="shp" role="group" aria-label="풍선 모양"><button data-sh="circle" title="원" aria-label="원"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/></svg></button><button data-sh="square" title="네모" aria-label="네모"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="1"/></svg></button><button data-sh="tri" title="세모" aria-label="세모"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8.5 15h-17z" stroke-linejoin="round"/></svg></button></span>
     <label class="sw" title="풍선 테두리·번호 색"><input type="color" id="cCol" value="#d7262e">풍선</label>
     <label class="sw" title="네모(영역) 색"><input type="color" id="cRect" value="#d7262e">네모</label>
     <label class="sw" title="풍선 안 번호 글자 색"><input type="color" id="cText" value="#d7262e">글자</label>
-    <button class="apply" id="cAll" title="지금 색을 모든 풍선에 적용">모두 적용</button>
+    <button class="apply" id="cAll" title="지금 색과 모양을 모든 풍선에 적용">모두 적용</button>
   </div>
   </section>
   <aside>
@@ -266,7 +270,7 @@ if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc=U('lib/pdf.worker.min.
 
 // ---------- state ----------
 let doc=null,marks=[],parts=[],meta={org:'코넷시스㈜',assy:'1',partial:'0',date:new Date().toISOString().slice(0,10)};
-let zoom=1,rot=0,sel=null,mode='mark',baseR=10,undo=[];
+let zoom=1,rot=0,sel=null,picked=false,mode='mark',baseR=10,undo=[];
 const CATS=['치수','주기','GD&T','기타'],TYPES=['a detail part','sub-assembly','software','standard catalogue item','COTS'];
 
 const toast=(t,ms=2400)=>{const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),ms)};
@@ -347,9 +351,21 @@ async function render(){
   draw();
 }
 function R(){return baseR*parseFloat($('rSize').value)}
+// 풍선 모양: circle 원 · square 네모 · tri 세모 (도면을 돌려도 화면에서 바로 서 보이게)
+const SHAPES={circle:'원',square:'네모',tri:'세모'};
+function shapePts(m,r,k=1){const sh=m.shape||'circle';if(sh==='circle')return null;
+  const a=-rot*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),L=sh==='square'?[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>[u*r*.92*k,v*r*.92*k])
+    :[[0,-1],[.866,.5],[-.866,.5]].map(([u,v])=>[u*r*1.42*k,(v*r*1.42+r*.22)*k]);
+  return L.map(([u,v])=>[m.x+u*ca-v*sa,m.y+u*sa+v*ca])}
+function textPt(m,r){const d=(m.shape==='tri')?r*.42:0,a=rot*Math.PI/180;return [m.x+d*Math.sin(a),m.y+d*Math.cos(a)]}
+function shapeSvg(m,r,k,attrs){const P=shapePts(m,r,k);return P?`<polygon points="${P.map(q=>q.map(v=>v.toFixed(2)).join(',')).join(' ')}" ${attrs}/>`:`<circle cx="${m.x}" cy="${m.y}" r="${r*k}" ${attrs}/>`}
+function edgeDist(m,r,ux,uy){const P=shapePts(m,r);if(!P)return r;let best=r;  // 풍선 가운데에서 (ux,uy) 방향으로 테두리까지 거리
+  for(let i=0;i<P.length;i++){const [ax,ay]=P[i],[bx,by]=P[(i+1)%P.length],ex=bx-ax,ey=by-ay,den=ux*ey-uy*ex;if(Math.abs(den)<1e-9)continue;
+    const qx=ax-m.x,qy=ay-m.y,t=(qx*ey-qy*ex)/den,s2=(qx*uy-qy*ux)/den;if(t>0&&s2>=0&&s2<=1)best=t}
+  return best}
 function edgePt(m,r){
   const [x,y,w,h]=m.rect;const tx=Math.max(x,Math.min(m.x,x+w)),ty=Math.max(y,Math.min(m.y,y+h));
-  const dx=tx-m.x,dy=ty-m.y,d=Math.hypot(dx,dy);if(d<=r)return null;return [m.x+dx/d*r,m.y+dy/d*r,tx,ty];
+  const dx=tx-m.x,dy=ty-m.y,d=Math.hypot(dx,dy);if(!d)return null;const e=edgeDist(m,r,dx/d,dy/d);if(d<=e)return null;return [m.x+dx/d*e,m.y+dy/d*e,tx,ty];
 }
 function draw(){
   if(!doc)return;const r=R();
@@ -358,8 +374,8 @@ function draw(){
       const s=m.id===sel,c=m.color,rc=m.rcol||c,tc=m.tcol||c,sw=r*(s?.26:.17);let o='';
       if(m.rect){const [x,y,w,h]=m.rect;o+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${rc}" fill-opacity="${s?.12:.06}" stroke="${rc}" stroke-width="${r*.1}" stroke-dasharray="${r*.4} ${r*.25}"/>`;
         const e=edgePt(m,r);if(e)o+=`<line x1="${e[0]}" y1="${e[1]}" x2="${e[2]}" y2="${e[3]}" stroke="${c}" stroke-width="${r*.12}"/>`;}
-      const t=String(m.n),fs=r*(t.length>2?.85:1.05);
-      o+=`<g class="bal" data-id="${m.id}">${s?`<circle cx="${m.x}" cy="${m.y}" r="${r*1.45}" fill="${c}" fill-opacity=".18"/>`:''}<circle cx="${m.x}" cy="${m.y}" r="${r}" fill="#fff" stroke="${c}" stroke-width="${sw}"/><text x="${m.x}" y="${m.y}" dy=".36em"${rot?` transform="rotate(${-rot} ${m.x} ${m.y})"`:''} text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="${fs}" fill="${tc}">${t}</text></g>`;
+      const t=String(m.n),fs=r*(t.length>2?.85:1.05)*(m.shape==='tri'?.82:1),[tx,ty]=textPt(m,r);
+      o+=`<g class="bal" data-id="${m.id}">${s?shapeSvg(m,r,1.45,`fill="${c}" fill-opacity=".18"`):''}${shapeSvg(m,r,1,`fill="#fff" stroke="${c}" stroke-width="${sw}" stroke-linejoin="round"`)}<text x="${tx}" y="${ty}" dy=".36em"${rot?` transform="rotate(${-rot} ${tx} ${ty})"`:''} text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="${fs}" fill="${tc}">${t}</text></g>`;
       return o;}).join('');});
   stats();
 }
@@ -402,13 +418,13 @@ function bindSvg(svg){
     if(mode!=='mark'){if(!big)return toast('영역을 드래그해 주세요');run(mode,a.page,box);return}
     push();const m=newMark(a.page,big?box:null);if(!big){m.x=a.x0;m.y=a.y0}
     if(big&&!inkC[a.page])getInk(a.page).then(()=>{place(m,a.page,box,'ur');draw();autosave()});
-    marks.push(m);sel=m.id;draw();table();autosave();showTab('chars');
+    marks.push(m);sel=m.id;picked=false;paintShape();draw();table();autosave();showTab('chars');
     setTimeout(()=>{const i=document.querySelector(`tr[data-id="${m.id}"] input[data-k=nom]`);i&&i.focus()},30);
   };
   svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
 }
 function newMark(page,rect,side){
-  const pg=doc.pages[page],r=R(),m={id:Math.random().toString(36).slice(2,9),n:nextN(),page,color:$('cCol').value,rcol:$('cRect').value,tcol:$('cText').value,cat:'치수',nom:'',up:'',lo:'',meas:'',tool:'',note:'',rect};
+  const pg=doc.pages[page],r=R(),m={id:Math.random().toString(36).slice(2,9),n:nextN(),page,color:$('cCol').value,rcol:$('cRect').value,tcol:$('cText').value,shape:curShape,cat:'치수',nom:'',up:'',lo:'',meas:'',tool:'',note:'',rect};
   if(rect){m.pref=side==='left'?'left':'ur';place(m,page,rect,m.pref)}
   return m;
 }
@@ -454,7 +470,7 @@ async function relayout(){
   draw();autosave();toast('풍선을 겹치지 않게 다시 배치했습니다');
 }
 function select(id,fromView){
-  sel=id;draw();
+  sel=id;picked=true;draw();{const m=marks.find(k=>k.id===id);if(m)paintShape(m.shape||'circle')}
   document.querySelectorAll('#tb tr').forEach(tr=>tr.classList.toggle('sel',tr.dataset.id===id));
   if(id&&fromView){showTab('chars');const tr=document.querySelector(`#tb tr[data-id="${id}"]`);tr&&tr.scrollIntoView({block:'nearest'})}
 }
@@ -516,7 +532,13 @@ const saveStyle=()=>{try{localStorage.setItem('fair-style',JSON.stringify(Object
 Object.keys(COLK).forEach(id=>{let snapd=false;
   $(id).addEventListener('input',()=>{saveStyle();if(!sel)return;const m=marks.find(k=>k.id===sel);if(!m)return;if(!snapd){push();snapd=true}m[COLK[id]]=$(id).value;draw()});
   $(id).addEventListener('change',()=>{snapd=false;if(sel)autosave()})});
-$('cAll').onclick=()=>{if(!marks.length)return toast('풍선이 아직 없습니다');push();marks.forEach(m=>{m.color=$('cCol').value;m.rcol=$('cRect').value;m.tcol=$('cText').value});draw();autosave();toast('모든 풍선에 지금 색을 적용했습니다 (되돌리기 가능)')};
+$('cAll').onclick=()=>{if(!marks.length)return toast('풍선이 아직 없습니다');push();marks.forEach(m=>{m.color=$('cCol').value;m.rcol=$('cRect').value;m.tcol=$('cText').value;m.shape=curShape});draw();autosave();toast('모든 풍선에 지금 색과 모양을 적용했습니다 (되돌리기 가능)')};
+// 모양: 새 풍선의 기본 모양(브라우저에 기억), 선택한 풍선이 있으면 그 풍선만 바로 바뀜
+let curShape=(()=>{try{const v=localStorage.getItem('fair-shape');return SHAPES[v]?v:'circle'}catch(e){return 'circle'}})();
+function paintShape(v=curShape){document.querySelectorAll('#shp [data-sh]').forEach(b=>b.classList.toggle('on',b.dataset.sh===v))}
+$('shp').onclick=e=>{const b=e.target.closest('[data-sh]');if(!b)return;curShape=b.dataset.sh;paintShape();try{localStorage.setItem('fair-shape',curShape)}catch(e){}
+  const m=picked&&sel&&marks.find(k=>k.id===sel);if(m){push();m.shape=curShape;draw();autosave()}else toast(`새 풍선은 ${SHAPES[curShape]} 모양으로 찍힙니다`,1800)};
+paintShape();
 
 // ---------- tabs & meta ----------
 function showTab(t){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p_'+t))}
@@ -920,8 +942,11 @@ $('ePdf').onclick=async()=>{
     if(m.rect){const [x,y,w,h]=m.rect,a=P(m.page,x,y),b=P(m.page,x+w,y+h);
       p.drawRectangle({x:Math.min(a.x,b.x),y:Math.min(a.y,b.y),width:Math.abs(b.x-a.x),height:Math.abs(b.y-a.y),borderColor:rc,borderWidth:r*.1,borderDashArray:[r*.4,r*.25],color:rc,opacity:.06,borderOpacity:1});
       const e=edgePt(m,r);if(e)p.drawLine({start:P(m.page,e[0],e[1]),end:P(m.page,e[2],e[3]),thickness:r*.12,color:c})}
-    const ctr=P(m.page,m.x,m.y);p.drawCircle({x:ctr.x,y:ctr.y,size:r,color:rgb(1,1,1),borderColor:c,borderWidth:r*.17});
-    const t=String(m.n),fs=r*(t.length>2?.85:1.05),tw=font.widthOfTextAtSize(t,fs),ang=tot[m.page]*Math.PI/180,ox=tw/2,oy=fs*.36,ca=Math.cos(ang),sa=Math.sin(ang);
+    const sp=shapePts(m,r);
+    if(sp){const q=sp.map(([x,y])=>P(m.page,x,y));p.drawSvgPath('M'+q.map(o=>`${o.x} ${-o.y}`).join(' L')+' Z',{x:0,y:0,color:rgb(1,1,1),borderColor:c,borderWidth:r*.17,borderLineJoin:1})}
+    else{const o=P(m.page,m.x,m.y);p.drawCircle({x:o.x,y:o.y,size:r,color:rgb(1,1,1),borderColor:c,borderWidth:r*.17})}
+    const ctr=P(m.page,...textPt(m,r));
+    const t=String(m.n),fs=r*(t.length>2?.85:1.05)*(m.shape==='tri'?.82:1),tw=font.widthOfTextAtSize(t,fs),ang=tot[m.page]*Math.PI/180,ox=tw/2,oy=fs*.36,ca=Math.cos(ang),sa=Math.sin(ang);
     p.drawText(t,{x:ctr.x-(ox*ca-oy*sa),y:ctr.y-(ox*sa+oy*ca),size:fs,font,color:tc,rotate:PDFLib.degrees(tot[m.page])})}
   await save(base()+'_ballooned.pdf',new Blob([await out.save()],{type:'application/pdf'}));
 };
